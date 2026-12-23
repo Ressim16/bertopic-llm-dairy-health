@@ -195,8 +195,8 @@ The abstracts are subject to the PubMed and Scopus copyright terms and are **not
 
 ```
 data/raw/                                            raw exports and annotated pairs (retrieve them with the
-  pubmed_abstracts_2000_2025_cleaned.csv             search queries of Supplementary Text S1)
-  scopus_abstracts_2000_2025_cleaned.csv
+  pubmed_abstracts_2000_2025.csv             search queries of Supplementary Text S1)
+  scopus_abstracts_2000_2025.csv
   duplicates_review_70_for_labeling.csv              candidate pairs annotated as duplicate / not duplicate
 data/frozen/                                         frozen published inputs
   00_02_threshold/                                   published 00_02 output (47,327 records) + md5
