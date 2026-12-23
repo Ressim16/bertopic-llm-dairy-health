@@ -82,7 +82,7 @@ No data table or figure is versioned: they are all produced by the pipeline in `
 | 08 | `re_embed` | re-embedding; abstracts > 512 tokens: 512-token windows, stride 409, mean pooling (GPU) | |
 | 09 | `train_rerun_model` | Phase 2B model, same configuration | 128 topics |
 | 10 | `label_topics` | LLM labels and summaries of the Phase 2B topics (frozen published labels by default) | |
-| 11 | `apply_qc` | applies the harmonization / QC of 00_03 to the fitted models (see [Reproducibility](#reproducibility)) | 12,077 / 9,180 |
+| 11 | `apply_qc` | applies the harmonization / QC of 00_03 to the fitted models | 12,077 / 9,180 |
 | 12 | `evaluate_runs` | silhouette, c_NPMI, u_mass, diversity, coverage (as fitted and after QC) + `manuscript_numbers.csv` | |
 | 13 | `final_dataset` | removes the outliers (Topic −1, HDBSCAN decision) and the 18 off-domain topics of the expert review (Supplementary Methods S5; `data/frozen/13_topics_to_remove.csv`) | 5,309 documents, 110 topics |
 | 14 | `doi_export` | files of the open-access dataset, without abstract text, + `MANIFEST_md5.csv` | see [Data](#data) |
