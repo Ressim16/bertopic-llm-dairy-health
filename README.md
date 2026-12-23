@@ -170,7 +170,7 @@ sbatch analysis/bash/05_bertopic_full.sh
 ```
 
 - Job ids are appended to `logs/pipeline_jobids.txt`, and SLURM logs go to `logs/`.
-- The CPU steps carry `#SBATCH --exclude=cnode01`: the UMAP / HDBSCAN fits are bit-reproducible only on the bnode* (AMD EPYC2) nodes of UBELIX.
+- The CPU steps carry `#SBATCH --exclude=cnode01`: the UMAP / HDBSCAN fits are bit-reproducible only on the bnode nodes of UBELIX.
 
 **Labels: frozen or regenerated**
 - By default, steps 06 and 10 reuse the published labels (`data/frozen/*_llm_labels_published.csv`), on CPU. The step stops if the keywords of any topic differ from those the labels were generated from.
@@ -195,35 +195,16 @@ The abstracts are subject to the PubMed and Scopus copyright terms and are **not
 
 ```
 data/raw/                                            raw exports and annotated pairs (retrieve them with the
-  pubmed_abstracts_luis_string_2000_2025_cleaned.csv    search queries of Supplementary Text S1)
-  scopus_abstracts_articles_luis_2000_2025_cleaned.csv
+  pubmed_abstracts_2000_2025_cleaned.csv             search queries of Supplementary Text S1)
+  scopus_abstracts_2000_2025_cleaned.csv
   duplicates_review_70_for_labeling.csv              candidate pairs annotated as duplicate / not duplicate
-data/frozen/                                         frozen published inputs (see Reproducibility)
+data/frozen/                                         frozen published inputs
   00_02_threshold/                                   published 00_02 output (47,327 records) + md5
   06_llm_labels_published.csv, 10_llm_labels_published.csv
   13_topics_to_remove.csv                            the 18 topics excluded after expert review (Supplementary Methods S5)
 generated_data/<step>/                               outputs of every step
 generated_data/visualization/<script>/               figures of the article
 ```
-
----
-
-## Reproducibility
-
-- **Steps 00_03 → 13 reproduce the published outputs bit for bit.**
-  - The md5 checks covered the 03 / 08 embeddings (GPU), the 05 / 09 UMAP embeddings and topic assignments, and the outputs of 07 and 11.
-  - The 04 outputs are identical on every published column, with the same selected configuration.
-  - The 06 / 10 outputs are identical except for the LLM confidence score, which is no longer written.
-  - The 12 values are identical to 6 decimals.
-- **Run the CPU steps on the bnode* (EPYC2) nodes of UBELIX.** On another node type (cnode01), only 31.6% of the published UMAP fit was recovered.
-- **Why the frozen 00_02 output.** The 00_02 step is not bit-reproducible across machines, so the steps after it read the published 00_02 output (`data/frozen/00_02_threshold/`), and `00_02` remains in the repository for transparency.
-  - A rerun on UBELIX keeps 47,338 records instead of 47,327. The 47,327 published records are identical and in the same order.
-  - The 11 extra records are Scopus copies of a PubMed record with the same DOI (TF-IDF similarity 1.0).
-  - The neighbour loop skips rank 0, assuming it is the query itself. With identical vectors, Faiss may return the duplicate at rank 0, and the order of ties depends on the machine.
-  - The local annotation file holds 277 annotated pairs. The published run read a 270-pair version (170 duplicates / 100 non-duplicates); the selected threshold is the same (0.905).
-- **Why quality control is applied after the models (step 11).**
-  - The manual curation of step 07 is defined on the topic ids of the step-05 model. Refitting on the harmonized text would produce different topics (seed-only refits give an ARI of 0.2-0.4 with the published model) and invalidate the curation and the labels.
-  - The models are therefore kept as fitted, and the quality control of 00_03 is applied to their outputs: documents removed by 00_03, or no longer passing the filter of step 01 once harmonized, are dropped; topic sizes are recounted.
 
 ---
 
