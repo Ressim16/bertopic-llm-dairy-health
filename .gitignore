@@ -1,58 +1,51 @@
-# Data directories — never commit input/output data
-input/
-output/
+# ------------------------------------------------------------
+# Data: never versioned (raw exports and abstracts are copyright-restricted).
+# Inputs and outputs are deposited at https://doi.org/10.48620/97138 (without abstract text).
+# Only the .gitkeep files are tracked, so that the folder structure exists after cloning.
+# ------------------------------------------------------------
+data/**
+!data/.gitkeep
+generated_data/**
+!generated_data/.gitkeep
 
-# Pipeline logs (contain runtime paths and job output)
-pipeline/logs/*.out
-pipeline/logs/*.err
-pipeline/logs/*.log
+# Manuscript material: local only for now (manuscript .docx, supplement .tex/.docx, figures)
+manuscript/**
+!manuscript/.gitkeep
+
+# SLURM logs and step logs (contain runtime paths and job output)
+*.log
+logs/**
+!logs/.gitkeep
+
+# Secrets (the SLURM account, e-mail and Hugging Face token of config.yml stay empty in the repository)
+.env
+*.env
+.tokens/
+
+# No data table or figure is versioned: they are produced by the pipeline (generated_data/)
+*.csv
+*.tsv
+*.xlsx
+*.png
+
+# Documents and binary outputs
+*.pdf
+*.docx
+*.npy
+*.pkl
+*.safetensors
 
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-.Python
+.pytest_cache/
 *.egg-info/
-dist/
-build/
-.eggs/
 
-# Jupyter
+# Jupyter / notebooks (secondary analyses are not part of the published pipeline)
 .ipynb_checkpoints/
+notebooks/
 
-# Environments
-.env
-.venv
-env/
-venv/
-*.env
-
-# Large model/data files
-*.npy
-*.pkl
-*.pkl.gz
-*.safetensors
-*.bin
-*.pt
-*.ckpt
-
-# Data files
-*.csv
-*.tsv
-*.parquet
-*.h5
-*.hdf5
-*.xlsx
-*.json
-*.jsonl
-*.xml
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
+# Editors / OS
 .vscode/
 .idea/
-*.swp
-*.swo
+.DS_Store

@@ -1,0 +1,128 @@
+# ============================================================
+# Pipeline configuration (read by analysis/bash/*.sh and visualization/make_figures.sh)
+# ------------------------------------------------------------
+# The values below are the ones used for the published results.
+# The BERTopic hyperparameters (UMAP, HDBSCAN, vectorizer min_df / max_df) are not set here:
+# step 04 selects them by grid search and steps 05 and 09 read them from
+# generated_data/04_grid_search/grid_search_summary.json.
+# ============================================================
+
+# ------------------------------------------------------------
+# Personal settings: keep them EMPTY in the versioned file.
+# Fill them in your local copy only; never commit a filled-in value
+# (tests/pytest/test_repository.py fails if an account, an e-mail or a token is written here).
+# ------------------------------------------------------------
+slurm:
+  account: ""      # added as sbatch --account by run_pipeline.sh when not empty
+  mail_user: ""    # added as sbatch --mail-user (fail, end) when not empty
+
+huggingface:
+  # Only needed to REGENERATE the LLM labels of steps 06 and 10 (gated model meta-llama/Meta-Llama-3.1-8B-Instruct).
+  # If empty, the HF_TOKEN environment variable or ~/.cache/huggingface/token is used.
+  token: ""
+
+# ------------------------------------------------------------
+# Phase 1: deduplication and harmonization
+# ------------------------------------------------------------
+00_01_pairwise_comparison:
+  threshold: 0.70          # cosine similarity above which a pair is written for annotation
+  top_k: 5                 # nearest neighbours searched per record
+  tfidf_max_df: 0.95
+
+00_02_threshold_selection:
+  t_min: 0.70              # threshold sweep on the annotated pairs
+  t_max: 0.995
+  t_step: 0.005
+  target_precision: 0.99
+  beta: 0.5                # F-beta score (precision-weighted)
+  top_k: 10
+  tfidf_max_df: 0.95
+  tfidf_min_df: 1
+  min_year: 2000
+  max_year: 2025
+
+00_03_harmonization_qc:
+  min_words: 30
+  max_words: 1000
+  min_english_ratio: 0.10
+  exclude_scopus_subtypes: "Erratum,Retracted"
+  non_article_scopus_subtypes: "Book,Book Chapter"
+  threshold_00_02: 0.905   # threshold selected in 00_02
+  tfidf_max_df: 0.95
+  min_year: 2000
+  max_year: 2025
+
+# ------------------------------------------------------------
+# Phase 2A: first topic model
+# ------------------------------------------------------------
+02_truncate:
+  embedding_model: "pritamdeka/S-BioBert-snli-multinli-stsb"
+  max_tokens: 512
+
+03_embed:
+  embedding_model: "pritamdeka/S-BioBert-snli-multinli-stsb"
+  text_column: "Abstract_trunc512"
+  chunk_length: 512
+  stride: 409
+  batch_size: 128
+  seed: 42
+
+04_grid_search:
+  text_column: "Abstract"
+  subset: 5000             # documents used for the grid search (0 = full dataset)
+  seed: 42
+  top_n_words: 10
+  max_features: 30000
+
+05_bertopic_full:
+  text_column: "Abstract"
+  seed: 42
+  top_n_words: 10
+  max_features: 30000
+
+06_llm_labeling:
+  reuse_published_labels: true   # true = data/frozen/06_llm_labels_published.csv (CPU); false = regenerate with the LLM (GPU)
+  model_name: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+  use_4bit: 0                    # 1 = 4-bit quantization, 0 = full precision
+
+# ------------------------------------------------------------
+# Phase 2B: curated corpus and final topic model
+# ------------------------------------------------------------
+07_cluster_filtering:
+  text_column: "Abstract"        # the curation decisions are written in analysis/07_cluster_filtering.py
+
+08_re_embed:
+  embedding_model: "pritamdeka/S-BioBert-snli-multinli-stsb"
+  text_column: "Abstract"
+  chunk_length: 512
+  stride: 409
+  batch_size: 128
+  seed: 42
+
+09_train_rerun_model:
+  text_column: "Abstract"
+  seed: 42
+  top_n_words: 10
+  max_features: 30000
+
+10_label_topics:
+  reuse_published_labels: true   # true = data/frozen/10_llm_labels_published.csv (CPU); false = regenerate with the LLM (GPU)
+  model_name: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+  use_4bit: 0
+  n_words: 15
+  top_k_docs: 10
+  max_abstract_length: 900
+
+11_apply_qc:
+  tokenizer: "pritamdeka/S-BioBert-snli-multinli-stsb"   # for the >512-token counts
+
+12_evaluate_runs:
+  text_column: "Abstract"
+  top_n_words: 10
+
+# ------------------------------------------------------------
+# Figures (visualization/)
+# ------------------------------------------------------------
+visualization:
+  umap_seed: 42            # 2-D UMAP projection of Figure 4
+  n_labels: 20             # topic labels drawn on Figure 4
