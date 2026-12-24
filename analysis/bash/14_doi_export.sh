@@ -33,8 +33,8 @@ cfg() {  # print one value of config.yml; fails if the key is missing
 }
 
 # ============================================================
-# Step 14: files deposited in the open-access dataset (DOI 10.48620/97138), without abstract text,
-# with a manifest (rows, columns, md5). See analysis/14_doi_export.py.
+# Step 14: files deposited in the open-access dataset (DOI 10.48620/97138), without abstract text.
+# See analysis/14_doi_export.py.
 # ============================================================
 OUTPUT_BASE="${REPO_ROOT}/generated_data"
 SCRIPT_DIR="${REPO_ROOT}/analysis"

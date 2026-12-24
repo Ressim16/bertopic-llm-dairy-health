@@ -7,8 +7,8 @@ abstracts using TF-IDF vectorization and FAISS similarity search. Candidate pair
 above a specified similarity threshold are exported for manual labeling.
 
 Inputs:
-    - pubmed_abstracts_luis_string_2000_2025_cleaned.csv: PubMed abstracts
-    - scopus_abstracts_articles_luis_2000_2025_cleaned.csv: Scopus abstracts
+    - pubmed_abstracts_2000_2025.csv: PubMed abstracts
+    - scopus_abstracts_2000_2025.csv: Scopus abstracts
 
 Outputs:
     - candidate_pairs_for_labeling.csv: Similar pairs for manual review

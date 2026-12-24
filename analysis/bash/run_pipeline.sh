@@ -72,8 +72,8 @@ require() {  # require <file> <message>
 
 DEP=""
 if [ "${PART}" = "dedup" ] || [ "${PART}" = "all" ]; then
-    for f in pubmed_abstracts_luis_string_2000_2025_cleaned.csv scopus_abstracts_articles_luis_2000_2025_cleaned.csv \
-             duplicates_review_70_for_labeling.csv; do
+    for f in pubmed_abstracts_2000_2025.csv scopus_abstracts_2000_2025.csv \
+             duplicates_review.csv; do
         require "${RAW_DIR}/${f}" "See README, Data."
     done
     chain 00_01 analysis/bash/00_01_pairwise_comparison.sh

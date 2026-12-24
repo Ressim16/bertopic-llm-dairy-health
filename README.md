@@ -184,12 +184,15 @@ sbatch analysis/bash/05_bertopic_full.sh
 
 The abstracts are subject to the PubMed and Scopus copyright terms and are **not** distributed in this repository.
 
-**Open-access dataset:** [https://doi.org/10.48620/97138](https://doi.org/10.48620/97138). The deposited files are produced by step 14 (`generated_data/14_doi_export/`) and contain no abstract text. Every record keeps its bibliographic metadata (doc_id, PMID, DOI, Scopus EID, first author, title, year, journal), which is enough to retrieve the original abstract. The deposit contains:
-- the harmonized corpus (44,826 records);
-- the analytical corpus (12,077 abstracts);
-- the Phase 2A / 2B topic outputs with their LLM labels;
-- the final dataset (5,309 abstracts, 110 topics);
-- the evaluation metrics.
+**Open-access dataset:** [https://doi.org/10.48620/97138](https://doi.org/10.48620/97138). The deposited files are produced by step 14 (`generated_data/14_doi_export/`) and contain no abstract text. Every record keeps its bibliographic metadata (doc_id, PMID, DOI, Scopus EID, first author, title, year, journal), which is enough to retrieve the original abstract. The deposit contains `README_DATA.md` and five files:
+
+| File | Rows | Content |
+|---|---|---|
+| `00_03_harmonized_corpus.csv` | 44,826 | harmonized corpus |
+| `11_phase2A_document_topics.csv` | 12,077 | analytical corpus with its Phase 2A topic |
+| `11_phase2A_topic_info_llm.csv` | 176 | Phase 2A topics (175 + outliers) with their LLM labels |
+| `11_phase2B_topic_info_llm.csv` | 129 | Phase 2B topics (128 + outliers) with their LLM labels |
+| `13_final_dataset.csv` | 5,309 | final dataset (110 topics) |
 
 **Local layout expected by the scripts** (folders not versioned):
 
@@ -217,13 +220,15 @@ python -m pytest tests/pytest -v
 ```
 
 - **Repository tests:** check that no versioned file contains personal paths, user names, e-mail addresses or tokens, that the personal settings of `config.yml` are empty, that no data table, figure or document is versioned, and that `data/`, `generated_data/` and `manuscript/` only contribute their `.gitkeep`.
-- **Data tests:** check the frozen inputs (md5, the 18 excluded topics), the final dataset (5,309 documents, 110 topics, excluded topics absent) and the DOI export (no abstract text, row counts, manifest md5). They are skipped when the local data are absent.
+- **Data tests:** check the frozen inputs (md5, the 18 excluded topics), the final dataset (5,309 documents, 110 topics, excluded topics absent) and the DOI export (the five files, row counts, md5, no abstract text). They are skipped when the local data are absent.
 
 ---
 
 ## Citation
 
-If you use this pipeline, please cite the article (reference to be completed upon publication) and the dataset ([https://doi.org/10.48620/97138](https://doi.org/10.48620/97138)).
+If you use this pipeline, please cite the article (reference to be completed upon publication) and the dataset:
+
+> Zahri, R., Cunha Silva, L., Widmer, J., Verhulst, A., Pedro Carmo, L., & Berezowski, J. (2026). *BERTopic Cluster data with LLaMA 3.1 8B Instruct Annotations — Dairy Cattle Health Literature* (Version 4) [Data set]. BORIS Portal, University of Bern. [https://doi.org/10.48620/97138](https://doi.org/10.48620/97138)
 
 ---
 
