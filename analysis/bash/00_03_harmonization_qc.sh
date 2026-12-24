@@ -65,8 +65,8 @@ LOG_DIR="${OUTPUT_DIR}/qc_logs"
 
 # Input files
 INPUT_FILE="${FROZEN_DIR}/00_02_threshold/merged_cleaned_auto_dedup_af_2000.csv"
-PUBMED_RAW="${INPUT_DIR}/pubmed_abstracts_luis_string_2000_2025_cleaned.csv"
-SCOPUS_RAW="${INPUT_DIR}/scopus_abstracts_articles_luis_2000_2025_cleaned.csv"
+PUBMED_RAW="${INPUT_DIR}/pubmed_abstracts_2000_2025.csv"
+SCOPUS_RAW="${INPUT_DIR}/scopus_abstracts_2000_2025.csv"
 
 # ============================================================
 # PARAMETERS

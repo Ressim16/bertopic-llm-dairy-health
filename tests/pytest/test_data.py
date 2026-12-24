@@ -79,15 +79,17 @@ def test_phase_counts_after_qc(generated_data):
 
 # ---------------------------------------------------------------- DOI export (step 14)
 def test_doi_export(generated_data):
+    """The deposited files: expected set, rows, md5 recorded by step 14, no abstract text."""
     d = generated_data / '14_doi_export'
-    manifest = pd.read_csv(require(d / 'MANIFEST_md5.csv'))
+    summary = json.loads(require(d / 'step_14_summary.json').read_text())
     expected_rows = {'00_03_harmonized_corpus.csv': 44826, '11_phase2A_document_topics.csv': 12077,
-                     '11_phase2B_document_topics.csv': 9180, '13_final_dataset.csv': 5309,
-                     '13_final_topics.csv': 110}
-    for row in manifest.itertuples():
-        path = d / row.file
-        assert md5(path) == row.md5, row.file
+                     '11_phase2A_topic_info_llm.csv': 176, '11_phase2B_topic_info_llm.csv': 129,
+                     '13_final_dataset.csv': 5309}
+    assert {f['file'] for f in summary['files']} == set(expected_rows)
+    assert sorted(p.name for p in d.glob('*.csv')) == sorted(expected_rows), 'unexpected csv in the deposit folder'
+    for f in summary['files']:
+        path = d / f['file']
+        assert md5(path) == f['md5'], f['file']
+        assert f['rows'] == expected_rows[f['file']], f['file']
         cols = pd.read_csv(path, nrows=0).columns
-        assert not {'Abstract', 'Document', 'Representative_Docs'} & set(cols), row.file
-        if row.file in expected_rows:
-            assert row.rows == expected_rows[row.file], row.file
+        assert not {'Abstract', 'Document', 'Representative_Docs'} & set(cols), f['file']

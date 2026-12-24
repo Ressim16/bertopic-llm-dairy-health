@@ -53,8 +53,8 @@ SCRIPT_DIR="${REPO_ROOT}/analysis"
 OUTPUT_DIR="${OUTPUT_BASE}/00_01_pairwise"
 
 # Input files
-PUBMED_FILE="${INPUT_DIR}/pubmed_abstracts_luis_string_2000_2025_cleaned.csv"
-SCOPUS_FILE="${INPUT_DIR}/scopus_abstracts_articles_luis_2000_2025_cleaned.csv"
+PUBMED_FILE="${INPUT_DIR}/pubmed_abstracts_2000_2025.csv"
+SCOPUS_FILE="${INPUT_DIR}/scopus_abstracts_2000_2025.csv"
 
 # ============================================================
 # PARAMETERS

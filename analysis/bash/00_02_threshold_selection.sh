@@ -53,11 +53,11 @@ OUTPUT_DIR="${OUTPUT_BASE}/00_02_threshold"
 
 # Input files
 # Labeled pairs (manually labeled from Step 00_01 output)
-LABELED_FILE="${INPUT_DIR}/duplicates_review_70_for_labeling.csv"
+LABELED_FILE="${INPUT_DIR}/duplicates_review.csv"
 
 # Raw inputs (Step 00_02 rebuilds the merged+exact-dedup dataset in-memory)
-PUBMED_FILE="${INPUT_DIR}/pubmed_abstracts_luis_string_2000_2025_cleaned.csv"
-SCOPUS_FILE="${INPUT_DIR}/scopus_abstracts_articles_luis_2000_2025_cleaned.csv"
+PUBMED_FILE="${INPUT_DIR}/pubmed_abstracts_2000_2025.csv"
+SCOPUS_FILE="${INPUT_DIR}/scopus_abstracts_2000_2025.csv"
 
 # ============================================================
 # PARAMETERS
